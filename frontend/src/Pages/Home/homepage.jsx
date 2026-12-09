@@ -464,6 +464,14 @@ const regions = [
   { title: "USA",           sub: "Signature Global Conferences", desc: "At the epicenter of global influence — where every summit shapes industries and reshapes agendas.",  stat: "55+ Events", cls: "main-card-usa",      route: "/usa"          },
 ];
 
+/* ─── ASSOCIATED PARTNERS DATA ─────────────────── */
+const associatedPartners = [
+  { id: 1, name: "The State University of New York (SUNY)", image: "/partner_1.avif" },
+  { id: 2, name: "University College Cork (UCC)",           image: "/partner_2.avif" },
+  { id: 3, name: "City University of Hong Kong (CityU)",    image: "/partner_3.avif" },
+  { id: 4, name: "Peercite Publishers",                     image: "/partner_4.avif" },
+];
+
 /* ─── ICONS ─────────────────────────────────────── */
 const GlobeIcon  = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>;
 const ArrowIcon  = () => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
@@ -961,6 +969,38 @@ export default function HomePage() {
               <button className="main-btn main-btn-gold" onClick={goToRegister}>Register Now <ArrowIcon /></button>
               <button className="main-btn main-btn-ghost" onClick={scrollToRegions}>Explore Conferences <ArrowIcon /></button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ OUR ASSOCIATED PARTNERS ══ */}
+      <section className="main-partners-section">
+        <div className="main-container">
+          <div className="main-section-head main-observe">
+            <span className="main-eyebrow-row" style={{ justifyContent: "center" }}>
+              <span className="main-eline" /> Global Collaborations <span className="main-eline" />
+            </span>
+            <h2 className="main-sec-title">Our Associated <span className="main-outline-gold">Partners</span></h2>
+            <p className="main-sec-sub">Partnering with leading academic and publishing institutions worldwide.</p>
+          </div>
+
+          <div className="main-partners-grid">
+            {associatedPartners.map((partner, idx) => (
+              <div
+                key={partner.id}
+                className="main-partner-card main-observe"
+                style={{ "--i": idx }}
+              >
+                <div className="main-partner-logo-box">
+                  <img
+                    src={partner.image}
+                    alt={partner.name}
+                    className="main-partner-logo"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
