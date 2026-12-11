@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Navbar } from "../Landingpage/eurohome.jsx";
 import { supabase } from "../../../lib/supabase.jsx";
+import { DEFAULT_PODCASTS, fetchPodcastEvents, interleavePodcasts } from "../../../lib/podcasts.jsx";
+import PodcastCard from "../../../Components/PodcastCard/PodcastCard.jsx";
 import "./events.css";
 import Footer from "../../../Components/Footer/footer";
 import "../Landingpage/eurohome.css";
@@ -96,14 +98,20 @@ function ConferenceCard({ conf }) {
 }
 
 /* ─── GRID ──────────────────────────────── */
-function ConferencesGrid({ conferences }) {
+function ConferencesGrid({ conferences, podcasts }) {
+  const items = interleavePodcasts(conferences, podcasts);
+
   return (
     <section className="europe-events-grid-section">
       <div className="europe-events-grid-section__inner">
         <div className="europe-events-grid">
-          {conferences.map((conf) => (
-            <ConferenceCard key={conf.id} conf={conf} />
-          ))}
+          {items.map((item) =>
+            item.is_podcast ? (
+              <PodcastCard key={item.id} podcast={item} theme="light" />
+            ) : (
+              <ConferenceCard key={item.id} conf={item} />
+            )
+          )}
         </div>
       </div>
     </section>
@@ -113,15 +121,21 @@ function ConferencesGrid({ conferences }) {
 /* ─── ROOT ───────────────────────────────── */
 export default function Events() {
   const [conferences, setConferences] = useState([]);
+  const [podcasts, setPodcasts] = useState(DEFAULT_PODCASTS);
 
   useEffect(() => {
     async function fetchFromSupabase() {
-      const { data, error } = await supabase
-        .from("conferences")
-        .select("*")
-        .eq("region", REGION)
-        .eq("is_published", true)
-        .order("display_order", { ascending: true });
+      const [{ data, error }, podcastList] = await Promise.all([
+        supabase
+          .from("conferences")
+          .select("*")
+          .eq("region", REGION)
+          .eq("is_published", true)
+          .order("display_order", { ascending: true }),
+        fetchPodcastEvents(),
+      ]);
+
+      setPodcasts(podcastList);
 
       if (error) {
         console.error("Supabase fetch error:", error.message);
@@ -141,7 +155,7 @@ export default function Events() {
       <SEO title="Europe Conferences & Events" description="Explore upcoming Signature Global Conferences in Europe." />
       <Navbar />
       <EventsHero conferences={conferences} />
-      <ConferencesGrid conferences={conferences} />
+      <ConferencesGrid conferences={conferences} podcasts={podcasts} />
       <Footer theme="europe" />
     </div>
   );

@@ -6,7 +6,9 @@ import {
   getConferencesByRegion,
 } from "../../globaldata/eventsglobaldata.jsx";
 // import { supabase } from "../../supabaseClient.jsx"; // adjust path if needed
-import { supabase}   from "../../../lib/supabase.jsx";
+import { supabase } from "../../../lib/supabase.jsx";
+import { DEFAULT_PODCASTS, fetchPodcastEvents, interleavePodcasts } from "../../../lib/podcasts.jsx";
+import PodcastCard from "../../../Components/PodcastCard/PodcastCard.jsx";
 import "./events.css";
 import Footer from "../../../Components/Footer/footer";
 import SEO from "../../../Components/SEO.jsx";
@@ -135,18 +137,28 @@ function ConferenceCard({ conf }) {
 }
 
 /* ─── GRID ───────────────────────────────── */
-function ConferencesGrid({ conferences, filter, cityFilter }) {
-  let filtered =
-    filter === "all"
-      ? conferences
-      : conferences.filter((c) => c.category === filter);
+function ConferencesGrid({ conferences, podcasts, filter, cityFilter }) {
+  let items;
+  if (filter === "podcast") {
+    items = podcasts;
+  } else {
+    let filtered =
+      filter === "all"
+        ? conferences
+        : conferences.filter((c) => c.category === filter);
 
-  if (cityFilter) {
-    filtered = filtered.filter(
-      (c) =>
-        c.city?.toLowerCase().includes(cityFilter.toLowerCase()) ||
-        c.location?.toLowerCase().includes(cityFilter.toLowerCase())
-    );
+    if (cityFilter) {
+      filtered = filtered.filter(
+        (c) =>
+          c.city?.toLowerCase().includes(cityFilter.toLowerCase()) ||
+          c.location?.toLowerCase().includes(cityFilter.toLowerCase())
+      );
+      items = filtered;
+    } else if (filter === "all") {
+      items = interleavePodcasts(filtered, podcasts);
+    } else {
+      items = filtered;
+    }
   }
 
   return (
@@ -157,14 +169,14 @@ function ConferencesGrid({ conferences, filter, cityFilter }) {
             Showing events in <strong>{cityFilter}</strong>
           </p>
         )}
-        {/* <p className="na-ev-grid-section__count">
-          Showing <strong>{filtered.length}</strong> conference
-          {filtered.length !== 1 ? "s" : ""}
-        </p> */}
         <div className="na-ev-grid">
-          {filtered.map((conf) => (
-            <ConferenceCard key={conf.id} conf={conf} />
-          ))}
+          {items.map((item) =>
+            item.is_podcast ? (
+              <PodcastCard key={item.id} podcast={item} theme="light" />
+            ) : (
+              <ConferenceCard key={item.id} conf={item} />
+            )
+          )}
         </div>
       </div>
     </section>
@@ -176,17 +188,23 @@ export default function NAevents() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [cityFilter, setCityFilter] = useState(null);
   const [conferences, setConferences] = useState(localConferences);
+  const [podcasts, setPodcasts] = useState(DEFAULT_PODCASTS);
   const [source, setSource] = useState("local");
   const routerLocation = useLocation();
 
   useEffect(() => {
     async function fetchFromSupabase() {
-      const { data, error } = await supabase
-        .from("conferences")
-        .select("*")
-        .eq("region", REGION)
-        .eq("is_published", true)
-        .order("display_order", { ascending: true });
+      const [{ data, error }, podcastList] = await Promise.all([
+        supabase
+          .from("conferences")
+          .select("*")
+          .eq("region", REGION)
+          .eq("is_published", true)
+          .order("display_order", { ascending: true }),
+        fetchPodcastEvents(),
+      ]);
+
+      setPodcasts(podcastList);
 
       if (error) {
         console.error("Supabase fetch error:", error.message);
@@ -217,8 +235,6 @@ export default function NAevents() {
       <SEO title="North America Conferences & Events" description="Explore upcoming Signature Global Conferences in North America." />
       <NaNavbar />
 
-      
-
       <EventsHero conferences={conferences} />
       <FilterBar
         active={activeFilter}
@@ -229,6 +245,7 @@ export default function NAevents() {
       />
       <ConferencesGrid
         conferences={conferences}
+        podcasts={podcasts}
         filter={activeFilter}
         cityFilter={cityFilter}
       />

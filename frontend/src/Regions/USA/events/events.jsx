@@ -6,6 +6,8 @@ import {
   getConferencesByRegion,
 } from "../../globaldata/eventsglobaldata.jsx";
 import { supabase } from "../../../lib/supabase.jsx"; // adjust path if needed
+import { DEFAULT_PODCASTS, fetchPodcastEvents, interleavePodcasts } from "../../../lib/podcasts.jsx";
+import PodcastCard from "../../../Components/PodcastCard/PodcastCard.jsx";
 import "./events.css";
 import Footer from "../../../Components/Footer/footer";
 import SEO from "../../../Components/SEO.jsx";
@@ -122,23 +124,31 @@ function ConferenceCard({ conf }) {
 }
 
 /* ─── GRID ───────────────────────────────── */
-function ConferencesGrid({ conferences, filter }) {
-  const filtered =
-    filter === "all"
-      ? conferences
-      : conferences.filter((c) => c.category === filter);
+function ConferencesGrid({ conferences, podcasts, filter }) {
+  const items =
+    filter === "podcast"
+      ? podcasts
+      : filter === "all"
+        ? interleavePodcasts(conferences, podcasts)
+        : conferences.filter((c) => c.category === filter);
 
   return (
     <section className="ev-grid-section">
       <div className="ev-grid-section__inner">
         <p className="ev-grid-section__count">
-          Showing <strong>{filtered.length}</strong> conference
-          {filtered.length !== 1 ? "s" : ""}
+          Showing <strong>{items.length}</strong>{" "}
+          {filter === "podcast"
+            ? `podcast${items.length !== 1 ? "s" : ""}`
+            : `event${items.length !== 1 ? "s" : ""}`}
         </p>
         <div className="ev-grid">
-          {filtered.map((conf) => (
-            <ConferenceCard key={conf.id} conf={conf} />
-          ))}
+          {items.map((item) =>
+            item.is_podcast ? (
+              <PodcastCard key={item.id} podcast={item} theme="light" />
+            ) : (
+              <ConferenceCard key={item.id} conf={item} />
+            )
+          )}
         </div>
       </div>
     </section>
@@ -149,16 +159,22 @@ function ConferencesGrid({ conferences, filter }) {
 export default function Events() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [conferences, setConferences] = useState([]);
+  const [podcasts, setPodcasts] = useState(DEFAULT_PODCASTS);
   const [source, setSource] = useState("supabase"); // "local" | "supabase"
 
   useEffect(() => {
     async function fetchFromSupabase() {
-      const { data, error } = await supabase
-        .from("conferences")
-        .select("*")
-        .eq("region", REGION)
-        .eq("is_published", true)
-        .order("display_order", { ascending: true });
+      const [{ data, error }, podcastList] = await Promise.all([
+        supabase
+          .from("conferences")
+          .select("*")
+          .eq("region", REGION)
+          .eq("is_published", true)
+          .order("display_order", { ascending: true }),
+        fetchPodcastEvents(),
+      ]);
+
+      setPodcasts(podcastList);
 
       if (error) {
         console.error("Supabase fetch error:", error.message);
@@ -179,11 +195,9 @@ export default function Events() {
       <SEO title="USA Conferences & Events" description="Explore upcoming Signature Global Conferences in the USA." />
       <Navbar />
 
-      
-
       <EventsHero conferences={conferences} />
       <FilterBar active={activeFilter} onChange={setActiveFilter} />
-      <ConferencesGrid conferences={conferences} filter={activeFilter} />
+      <ConferencesGrid conferences={conferences} podcasts={podcasts} filter={activeFilter} />
       <Footer theme="usa" />
     </div>
   );

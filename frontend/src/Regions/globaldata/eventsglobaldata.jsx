@@ -52,6 +52,7 @@ export const categoryFilters = [
   { id: "wellness", label: "Wellness" },
   { id: "business", label: "Business" },
   { id: "ai-stem", label: "AI & STEM" },
+  { id: "podcast", label: "Podcasts" },
 ];
 
 // ─────────────────────────────────────────────────────────────

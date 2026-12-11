@@ -1,0 +1,6 @@
+cd ~/projects/Signature_Conferences
+git pull origin main
+cd frontend
+npm run build
+sudo cp -r build/* /var/www/signature/
+sudo systemctl reload nginx 

@@ -51,7 +51,7 @@ html { scroll-behavior: smooth; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
 
 /* ─── CONFERENCE CARD ───────────────────────── */
@@ -82,8 +82,8 @@ html { scroll-behavior: smooth; }
 .europe-events-card__icon { font-size: 0.75rem; font-weight: 700; color: var(--color-accent); }
 
 /* ─── CARD ACTIONS ──────────────────────────── */
-.europe-events-card__actions { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; }
-.europe-events-card__btn { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 999px; padding: 9px 20px; cursor: pointer; transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition); border: none; }
+.europe-events-card__actions { display: flex; flex-direction: column-reverse; gap: 8px; margin-top: auto; padding-top: 8px; }
+.europe-events-card__btn { width: 100%; text-align: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 10px; padding: 10px 16px; cursor: pointer; transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition); border: none; }
 .europe-events-card__btn--primary { color: var(--color-white); background: var(--color-accent); box-shadow: 0 4px 14px rgba(212, 165, 90, 0.3); }
 .europe-events-card__btn--primary:hover { background: var(--color-accent-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212, 165, 90, 0.4); }
 .europe-events-card__btn--outline { color: var(--color-dark); background: transparent; border: 1.5px solid rgba(59, 33, 18, 0.2); }

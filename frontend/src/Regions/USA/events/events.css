@@ -224,6 +224,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+  align-items: stretch;
 }
 
 /* ─── CONFERENCE CARD ─────────────────────────────────────────── */
@@ -302,21 +303,24 @@
 /* ─── CARD ACTIONS ────────────────────────────────────────────── */
 .usa-page .ev-card__actions {
   display: flex;
-  gap: 10px;
+  flex-direction: column-reverse;
+  gap: 8px;
   margin-top: auto;
   padding-top: 8px;
 }
 
 .usa-page .ev-card__btn {
+  width: 100%;
   font-family: var(--ev-font-body);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border-radius: var(--ev-radius-pill);
+  border-radius: 10px;
   cursor: pointer;
   border: none;
-  padding: 9px 20px;
+  padding: 10px 16px;
+  text-align: center;
   transition:
     background var(--ev-transition),
     var(--ev-transition-fast),

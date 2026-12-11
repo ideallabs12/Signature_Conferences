@@ -1,4 +1,4 @@
-﻿/* ─── CSS VARIABLES (Scoped to .as-page) ───────────────────────── */
+/* ─── CSS VARIABLES (Scoped to .as-page) ───────────────────────── */
 .as-page {
   --as-ev-deep: var(--deep, #0e0001);
   --as-ev-deep-2: var(--deep-2, #160002);
@@ -208,6 +208,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
+  align-items: stretch;
 }
 
 .as-ev-card {
@@ -311,14 +312,17 @@
 
 .as-ev-card__actions {
   display: flex;
-  gap: 10px;
+  flex-direction: column-reverse;
+  gap: 8px;
   margin-top: auto;
   padding-top: 8px;
 }
 
 .as-ev-card__btn {
-  padding: 10px 20px;
-  border-radius: var(--as-ev-radius-pill);
+  width: 100%;
+  text-align: center;
+  padding: 10px 16px;
+  border-radius: 10px;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
