@@ -7,6 +7,7 @@ import "./App.css"
 import Navbar from "./Components/Navbar/navbar";
 import Footer from "./Components/Footer/footer";
 import CustomCursor from "./Components/Cursor/cursor";
+import { ChristmasExperience } from "./Components/Christmas";
 
 // Global Pages
 const Home = lazy(() => import("./Pages/Home/homepage"));
@@ -94,15 +95,16 @@ function LayoutWrapper({ children }) {
       root.style.setProperty("--scrollbar-thumb-hover-color", "rgba(255, 255, 255, 0.45)");
     }
   }, [location.pathname]);
-  
+
   const regionalPrefixes = ['/usa', '/europe', '/asia', '/aboutasgc', '/northamerica', '/na-'];
-  
-  const shouldHideLayout = regionalPrefixes.some(prefix => 
+
+  const shouldHideLayout = regionalPrefixes.some(prefix =>
     location.pathname.startsWith(prefix)
   );
 
   return (
     <>
+      {!shouldHideLayout && <ChristmasExperience />}
       {!shouldHideLayout && <Navbar />}
       {children}
       {!shouldHideLayout && <Footer />}
@@ -115,7 +117,7 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <CustomCursor />
-      
+
       <LayoutWrapper>
         <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', width: '100vw', backgroundColor: '#0d1728', color: '#fff', fontSize: '1.2rem', fontFamily: 'sans-serif' }}>Loading...</div>}>
           <Routes>
@@ -129,7 +131,7 @@ function App() {
             <Route path="/policy" element={<PrivacyPolicy />} />
             <Route path="/terms&conditions" element={<Termsandconditions />} />
             <Route path="/faq" element={<FAQ />} />
-            
+
             <Route path="/usa" element={<USAHome />} />
             <Route path="/usa-contact" element={<UScontact />} />
             <Route path="/usa-about" element={<USabout />} />
@@ -139,7 +141,7 @@ function App() {
             <Route path="/usa-register" element={<USregister />} />
             <Route path="/usa-speakers" element={<USspeakers />} />
 
-            <Route path="/europe" element={<Europehome />}/>
+            <Route path="/europe" element={<Europehome />} />
             <Route path="/europe-gallery" element={<Eurogallery />} />
             <Route path="/europe-about" element={<Euroabout />} />
             <Route path="/europe-register" element={<Euroregister />} />
@@ -148,11 +150,11 @@ function App() {
 
             <Route path="/europe-events" element={<Euroevents />} />
             <Route path="/europe-events/:slug" element={<Euroinsidepage />} />
-            
+
             <Route path="/northamerica" element={<NorthamericaHome />} />
             <Route path="/na-about" element={<NAabout />} />
             <Route path="/na-events" element={<NAevents />} />
-            <Route path="/na-events/:slug" element={<EventDetail/>}/>
+            <Route path="/na-events/:slug" element={<EventDetail />} />
             <Route path="/na-contact" element={<NAcontact />} />
             <Route path="/na-gallery" element={<NAgallery />} />
             <Route path="/na-register" element={<NAregister />} />
@@ -162,10 +164,10 @@ function App() {
             <Route path="/asiaregsiter" element={<AsiaRegister />} />
             <Route path="/aboutasgc" element={<ASGCabout />} />
             <Route path="/asiacontact" element={<Asiacontact />} />
-            <Route path="/asiaevents" element={<AsiaEvents/>}/>
-            <Route path="/asiaevents/:slug" element={<AsiaEventDetail/>}/>
-            <Route  path="/asiagallery" element={<AsiaGallery/>}/>
-            <Route path="/asiaspeakers" element={<AsiaSpeakers />} /> 
+            <Route path="/asiaevents" element={<AsiaEvents />} />
+            <Route path="/asiaevents/:slug" element={<AsiaEventDetail />} />
+            <Route path="/asiagallery" element={<AsiaGallery />} />
+            <Route path="/asiaspeakers" element={<AsiaSpeakers />} />
           </Routes>
         </Suspense>
       </LayoutWrapper>

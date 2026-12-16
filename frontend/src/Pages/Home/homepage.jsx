@@ -14,6 +14,7 @@ import image2 from "./newimg1.jpg";
 import { supabase } from "../../lib/supabase.jsx";
 import mapData from "./mapBase64.json";
 import SEO from "../../Components/SEO.jsx";
+import { ChristmasSnowfall } from "../../Components/Christmas";
 
 /* ─── CAMERA VIEWS SEQUENCE ────────────────────── */
 const cameraViews = {
@@ -489,6 +490,10 @@ const hudSteps = [
   { step: 4, label: "USA"       },
 ];
 
+/* ─── CHRISTMAS HERO TOGGLE ─────────────────────── */
+// Set to false after Christmas to restore the 3D region-changing world map background
+const USE_CHRISTMAS_HERO_BG = true;
+
 /* ─── MAIN COMPONENT ────────────────────────────── */
 export default function HomePage() {
   const [scrolled,        setScrolled]        = useState(false);
@@ -553,7 +558,7 @@ export default function HomePage() {
 
   /* ── Autoplay sequencer ── */
   useEffect(() => {
-    if (!isAutoplay) return;
+    if (USE_CHRISTMAS_HERO_BG || !isAutoplay) return;
     // Reduced waiting time by 2 seconds (2000ms) as requested
     const delay = activeStep === 0 ? 2000 : activeStep === 5 ? 8000 : 5000;
     const t = setTimeout(() => {
@@ -642,47 +647,63 @@ export default function HomePage() {
     { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" /><circle cx="12" cy="12" r="4" /></svg>, title: "Innovation & Success",       desc: "Explore future trends, business innovation, entrepreneurship, and strategies for sustainable growth in a changing world.",                   link: "Discover Innovation"  },
   ];
 
-  const currentColor = dynRegionData.find(r => r.id === activeStep)?.color ?? "#8b5cf6";
-  const content      = dynStepContent[activeStep] ?? dynStepContent[0];
+  const currentColor = USE_CHRISTMAS_HERO_BG
+    ? "#FCA311"
+    : (dynRegionData.find(r => r.id === activeStep)?.color ?? "#8b5cf6");
+  const content      = USE_CHRISTMAS_HERO_BG
+    ? (dynStepContent[0] ?? stepContent[0])
+    : (dynStepContent[activeStep] ?? dynStepContent[0]);
 
   /* ─── RENDER ──────────────────────────────────── */
   return (
     <div className="main-page" id="main-page">
       <SEO title="Home" />
 
-      {/* ══ GLOBAL STARS BACKGROUND ══ */}
-      <div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}>
-        <Canvas
-          eventSource={document.getElementById("main-page")}
-          eventPrefix="client"
-          camera={{ position: [0, 0, 8], fov: 45 }}
-          dpr={1}
-          gl={{ antialias: false, powerPreference: "high-performance" }}
-        >
-          <React.Suspense fallback={null}>
-            <StarsScene isMobile={isMobile} />
-          </React.Suspense>
-        </Canvas>
-      </div>
+      {/* ══ GLOBAL STARS BACKGROUND (disabled while ChristmasExperience provides /bg_sgc.png) ══ */}
+      {!USE_CHRISTMAS_HERO_BG && (
+        <div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}>
+          <Canvas
+            eventSource={document.getElementById("main-page")}
+            eventPrefix="client"
+            camera={{ position: [0, 0, 8], fov: 45 }}
+            dpr={1}
+            gl={{ antialias: false, powerPreference: "high-performance" }}
+          >
+            <React.Suspense fallback={null}>
+              <StarsScene isMobile={isMobile} />
+            </React.Suspense>
+          </Canvas>
+        </div>
+      )}
 
       {/* ══ HERO ══ */}
       <section className="main-hero" style={{ position: "relative", zIndex: 1 }}>
 
-        {/* 3-D world map canvas */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
-          <Canvas
-            camera={{ position: [0, 0, 16], fov: 45 }}
-            dpr={1}
-            gl={{ antialias: true, powerPreference: "high-performance" }}
-          >
-            <React.Suspense fallback={null}>
-              <WorldMapScene activeStep={activeStep} isMobile={isMobile} regionData={dynRegionData} />
-            </React.Suspense>
-          </Canvas>
-        </div>
+        {USE_CHRISTMAS_HERO_BG ? (
+          <>
+            {/* Static Christmas hero background (replaces 3D region-changing map for the holiday season) */}
+            <div className="hero-christmas-bg" aria-hidden="true" />
+            {/* 3D Snowfall: distant background & midground layers behind the hero text */}
+            <ChristmasSnowfall layer="back" scope="absolute" zIndex={2} />
+            <ChristmasSnowfall layer="mid" scope="absolute" zIndex={3} />
+          </>
+        ) : (
+          /* 3-D world map canvas */
+          <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
+            <Canvas
+              camera={{ position: [0, 0, 16], fov: 45 }}
+              dpr={1}
+              gl={{ antialias: true, powerPreference: "high-performance" }}
+            >
+              <React.Suspense fallback={null}>
+                <WorldMapScene activeStep={activeStep} isMobile={isMobile} regionData={dynRegionData} />
+              </React.Suspense>
+            </Canvas>
+          </div>
+        )}
 
         {/* Overlay text + HUD */}
-        <div className="hero-grid" style={{ position: "relative", zIndex: 2 }}>
+        <div className="hero-grid" style={{ position: "relative", zIndex: 4 }}>
           <div className="hero-content-col">
 
             <AnimatePresence mode="wait">
@@ -724,40 +745,47 @@ export default function HomePage() {
               </motion.div>
             </AnimatePresence>
 
-            {/* ── HUD Console ── */}
-            <div className="hud-console">
-              <div className="hud-status">
-                {/* <span className="hud-status-dot" style={{ backgroundColor: currentColor }} /> */}
-                {/* <span className="hud-status-text">
-                  {activeStep === 0 || activeStep === 5 ? "GLOBAL GRID ACTIVE" : `${dynRegionData.find(r => r.id === activeStep)?.name?.toUpperCase()} NODE ACTIVE`}
-                </span> */}
-              </div>
-              <div className="hud-controls">
-                {hudSteps.map(({ step, label }) => (
+            {/* ── HUD Console (hidden while static Christmas hero background is active) ── */}
+            {!USE_CHRISTMAS_HERO_BG && (
+              <div className="hud-console">
+                <div className="hud-status">
+                  {/* <span className="hud-status-dot" style={{ backgroundColor: currentColor }} /> */}
+                  {/* <span className="hud-status-text">
+                    {activeStep === 0 || activeStep === 5 ? "GLOBAL GRID ACTIVE" : `${dynRegionData.find(r => r.id === activeStep)?.name?.toUpperCase()} NODE ACTIVE`}
+                  </span> */}
+                </div>
+                <div className="hud-controls">
+                  {hudSteps.map(({ step, label }) => (
+                    <button
+                      key={step}
+                      className={`hud-btn${activeStep === step ? " hud-btn--active" : ""}`}
+                      onClick={() => { setActiveStep(step); setIsAutoplay(false); }}
+                      style={{
+                        borderColor: activeStep === step ? currentColor : "rgba(255,255,255,0.13)",
+                        color:       activeStep === step ? currentColor : "#8da0be",
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
                   <button
-                    key={step}
-                    className={`hud-btn${activeStep === step ? " hud-btn--active" : ""}`}
-                    onClick={() => { setActiveStep(step); setIsAutoplay(false); }}
-                    style={{
-                      borderColor: activeStep === step ? currentColor : "rgba(255,255,255,0.13)",
-                      color:       activeStep === step ? currentColor : "#8da0be",
-                    }}
+                    className="hud-play-btn"
+                    onClick={() => setIsAutoplay(p => !p)}
+                    style={{ borderColor: isAutoplay ? currentColor : "rgba(255,255,255,0.13)", color: isAutoplay ? currentColor : "#8da0be" }}
                   >
-                    {label}
+                    {isAutoplay ? "⏸ PAUSE" : "▶ AUTO"}
                   </button>
-                ))}
-                <button
-                  className="hud-play-btn"
-                  onClick={() => setIsAutoplay(p => !p)}
-                  style={{ borderColor: isAutoplay ? currentColor : "rgba(255,255,255,0.13)", color: isAutoplay ? currentColor : "#8da0be" }}
-                >
-                  {isAutoplay ? "⏸ PAUSE" : "▶ AUTO"}
-                </button>
+                </div>
               </div>
-            </div>
+            )}
 
           </div>
         </div>
+
+        {/* 3D Snowfall: close foreground bokeh flakes drifting in front of the hero text */}
+        {USE_CHRISTMAS_HERO_BG && (
+          <ChristmasSnowfall layer="front" scope="absolute" zIndex={6} />
+        )}
       </section>
 
       {/* ══ REGION CARDS ══ */}
@@ -784,6 +812,11 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+
+        {/* 3D Snowfall: close foreground bokeh flakes drifting in front of the hero text */}
+        {USE_CHRISTMAS_HERO_BG && (
+          <ChristmasSnowfall layer="front" scope="absolute" zIndex={6} />
+        )}
       </section>
 
       {/* ══ ABOUT ══ */}
@@ -819,6 +852,11 @@ export default function HomePage() {
             <div className="main-corner-accent main-br" />
           </div>
         </div>
+
+        {/* 3D Snowfall: close foreground bokeh flakes drifting in front of the hero text */}
+        {USE_CHRISTMAS_HERO_BG && (
+          <ChristmasSnowfall layer="front" scope="absolute" zIndex={6} />
+        )}
       </section>
 
       {/* ══ FEATURES ══ */}
@@ -855,6 +893,11 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
+        {/* 3D Snowfall: close foreground bokeh flakes drifting in front of the hero text */}
+        {USE_CHRISTMAS_HERO_BG && (
+          <ChristmasSnowfall layer="front" scope="absolute" zIndex={6} />
+        )}
       </section>
 
       {/* ══ REGIONS ACCORDION (Supabase) ══ */}
@@ -971,6 +1014,11 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
+        {/* 3D Snowfall: close foreground bokeh flakes drifting in front of the hero text */}
+        {USE_CHRISTMAS_HERO_BG && (
+          <ChristmasSnowfall layer="front" scope="absolute" zIndex={6} />
+        )}
       </section>
 
       {/* ══ OUR ASSOCIATED PARTNERS ══ */}
@@ -1003,6 +1051,11 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+
+        {/* 3D Snowfall: close foreground bokeh flakes drifting in front of the hero text */}
+        {USE_CHRISTMAS_HERO_BG && (
+          <ChristmasSnowfall layer="front" scope="absolute" zIndex={6} />
+        )}
       </section>
 
     </div>

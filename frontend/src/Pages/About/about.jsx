@@ -124,9 +124,9 @@ const css = `
 @keyframes wordIn{0%{opacity:0;transform:translateY(32px) skewX(-5deg)}65%{opacity:1;transform:translateY(-4px) skewX(1deg)}100%{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes orbPulse{0%,100%{opacity:1}50%{opacity:.65}}
-@media(max-width:1100px){.about-page .hero-content{padding:100px 48px 60px!important}.about-page .hero-badges{right:48px!important}.about-page .reg-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:1100px){.about-page .hero-content{padding:100px 48px 60px!important}.about-page .hero-badges{right:48px!important}.about-page .reg-grid{grid-template-columns:repeat(2,1fr)!important}.about-page .about-hero-grid{grid-template-columns:1fr!important;gap:36px!important;padding:104px 48px 56px!important}.about-page .about-hero-visual{max-width:520px;margin:0 auto}}
 @media(max-width:900px){.about-page .mission-grid{grid-template-columns:1fr!important;gap:48px!important}.about-page .hl-grid{grid-template-columns:repeat(2,1fr)!important}.about-page .hero-badges{display:none!important}.about-page .gal-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:unset!important}.about-page .gal-main{grid-column:1/3!important}.about-page .gal-tall{grid-row:auto!important;grid-column:auto!important}}
-@media(max-width:768px){.about-page .hero-content{padding:80px 28px 48px!important}.about-page .about-wrap{padding:0 24px!important}.about-page .about-sec{padding:72px 0!important}.about-page .hero-geo,.about-page .hero-glow{display:none!important}}
+@media(max-width:768px){.about-page .hero-content{padding:80px 28px 48px!important}.about-page .about-hero-grid{padding:96px 24px 48px!important}.about-page .about-wrap{padding:0 24px!important}.about-page .about-sec{padding:72px 0!important}.about-page .hero-geo,.about-page .hero-glow{display:none!important}}
 @media(max-width:560px){.about-page .reg-grid{grid-template-columns:1fr!important}.about-page .hl-grid{grid-template-columns:1fr!important}.about-page .gal-grid{grid-template-columns:1fr!important}.about-page .gal-main,.about-page .gal-tall,.about-page .gitem{height:220px!important;grid-column:auto!important;grid-row:auto!important}}
 @media(max-width:480px){.about-page .cta-btns{flex-direction:column!important}.about-page .btn-gold,.about-page .btn-outline{text-align:center;width:100%;justify-content:center}}
 `;
@@ -167,19 +167,88 @@ export default function About() {
         ))}
         <div className="hero-glow" style={{ position:"absolute",right:"12%",top:"50%",transform:"translateY(-50%)",width:500,height:500,borderRadius:"50%",pointerEvents:"none",zIndex:1,background:"radial-gradient(circle,rgba(245,158,11,.09),rgba(180,100,10,.05) 48%,transparent 70%)",animation:"orbPulse 5s ease-in-out infinite" }} />
 
-        <div className="hero-content" style={{ position:"relative",zIndex:10,padding:"120px 80px 60px",maxWidth:700,animation:"fadeUp .8s .3s both" }}>
-          <Eyebrow label="About SGC" hero />
-          <h1 style={{ margin:"0 0 24px",display:"flex",flexDirection:"column",gap:0 }}>
-            {["Signature Global","Conferences"].map((w,i)=>(
-              <span key={w} style={{ display:"block",fontFamily:"'Cormorant Garamond',serif",fontSize:"clamp(44px,6.5vw,96px)",fontWeight:700,lineHeight:1.04,color:w==="Global"?"transparent":"#fff",background:w==="Global"?"linear-gradient(90deg,#f59e0b,#fbbf24)":undefined,WebkitBackgroundClip:w==="Global"?"text":undefined,WebkitTextFillColor:w==="Global"?"transparent":undefined,animation:`wordIn .55s cubic-bezier(.4,0,.2,1) ${.5+i*.22}s both` }}>{w}</span>
-            ))}
-          </h1>
-          <p style={{ fontSize:"clamp(14px,1.4vw,17px)",color:"rgba(255,255,255,.55)",lineHeight:1.75,maxWidth:500,margin:"0 0 36px",animation:"fadeUp .7s .9s both" }}>
-            A premier international platform dedicated to bringing together professionals, leaders, innovators, and visionaries from across the world.
-          </p>
-          <div style={{ display:"flex",gap:14,flexWrap:"wrap",animation:"fadeUp .7s 1.1s both" }}>
-            <a href="#mission" className="btn-gold"><span>Our Mission</span><span className="btn-shimmer"/></a>
-            <a href="/contact" className="btn-outline">Get In Touch →</a>
+        <div className="about-hero-grid" style={{ position:"relative",zIndex:10,maxWidth:1280,width:"100%",margin:"0 auto",padding:"104px 64px 56px",display:"grid",gridTemplateColumns:"1.05fr 0.95fr",gap:48,alignItems:"center" }}>
+          <div className="hero-content" style={{ maxWidth:620,animation:"fadeUp .8s .3s both" }}>
+            <Eyebrow label="About SGC" hero />
+            <h1 style={{ margin:"0 0 20px",display:"flex",flexDirection:"column",gap:0 }}>
+              {["Signature Global","Conferences"].map((w,i)=>(
+                <span key={w} style={{ display:"block",fontFamily:"'Cormorant Garamond',serif",fontSize:"clamp(42px,5.5vw,82px)",fontWeight:700,lineHeight:1.04,color:w==="Global"?"transparent":"#fff",background:w==="Global"?"linear-gradient(90deg,#f59e0b,#fbbf24)":undefined,WebkitBackgroundClip:w==="Global"?"text":undefined,WebkitTextFillColor:w==="Global"?"transparent":undefined,animation:`wordIn .55s cubic-bezier(.4,0,.2,1) ${.5+i*.22}s both` }}>{w}</span>
+              ))}
+            </h1>
+            <p style={{ fontSize:"clamp(14px,1.35vw,16.5px)",color:"rgba(255,255,255,.68)",lineHeight:1.7,maxWidth:500,margin:"0 0 28px",animation:"fadeUp .7s .9s both" }}>
+              A premier international platform dedicated to bringing together professionals, leaders, innovators, and visionaries from across the world.
+            </p>
+            <div style={{ display:"flex",gap:14,flexWrap:"wrap",animation:"fadeUp .7s 1.1s both" }}>
+              <a href="#mission" className="btn-gold"><span>Our Mission</span><span className="btn-shimmer"/></a>
+              <a href="/contact" className="btn-outline">Get In Touch →</a>
+            </div>
+          </div>
+
+          {/* Right visual — blended international conference showcase */}
+          <div className="about-hero-visual" style={{ position:"relative",width:"100%",animation:"fadeUp .9s .55s both" }}>
+            <div style={{
+              position:"relative",
+              borderRadius:28,
+              overflow:"hidden",
+              aspectRatio:"4 / 3",
+              border:"1px solid rgba(252,163,17,0.22)",
+              boxShadow:"0 28px 80px rgba(0,0,0,0.55), 0 0 45px rgba(252,163,17,0.12)",
+              background:"rgba(3,26,22,0.55)",
+            }}>
+              <img
+                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=85"
+                onError={(e) => { e.currentTarget.src = IMGS.heroMain; }}
+                alt="Signature Global Conferences Summit Stage"
+                style={{
+                  width:"100%",
+                  height:"100%",
+                  objectFit:"cover",
+                  display:"block",
+                  filter:"brightness(0.82) contrast(1.06) saturate(1.08)",
+                }}
+              />
+              {/* Soft emerald-gold vignette so the photo blends seamlessly into the page background */}
+              <div style={{
+                position:"absolute",
+                inset:0,
+                background:"linear-gradient(135deg, rgba(3,28,24,0.48) 0%, rgba(3,28,24,0.12) 45%, rgba(252,163,17,0.14) 100%), linear-gradient(to top, rgba(3,24,20,0.82) 0%, transparent 55%)",
+                pointerEvents:"none",
+              }} />
+
+              {/* Subtle bottom glass caption bar */}
+              <div style={{
+                position:"absolute",
+                left:18,
+                right:18,
+                bottom:18,
+                display:"flex",
+                alignItems:"center",
+                justifyContent:"space-between",
+                gap:12,
+                padding:"12px 16px",
+                borderRadius:14,
+                background:"rgba(3,24,20,0.68)",
+                backdropFilter:"blur(10px)",
+                WebkitBackdropFilter:"blur(10px)",
+                border:"1px solid rgba(252,163,17,0.22)",
+              }}>
+                <div>
+                  <div style={{ fontSize:10,fontWeight:700,letterSpacing:"2px",textTransform:"uppercase",color:"#fca311",marginBottom:2 }}>Global Summits</div>
+                  <div style={{ fontSize:13,fontWeight:600,color:"#fff" }}>4+ Continents · 196+ Conferences</div>
+                </div>
+                <div style={{
+                  padding:"6px 12px",
+                  borderRadius:999,
+                  background:"rgba(252,163,17,0.16)",
+                  border:"1px solid rgba(252,163,17,0.35)",
+                  color:"#fbbf24",
+                  fontSize:11,
+                  fontWeight:700,
+                  letterSpacing:"1px",
+                  whiteSpace:"nowrap",
+                }}>9+ YEARS</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -1,0 +1,114 @@
+/* ══════════════════════════════════════════════════════════════
+   CHRISTMAS GLOBAL BACKGROUND & CONTENT BLENDING
+   Applies /bg_sgc.png cleanly behind all global pages & sections
+   (Homepage hero keeps /new_sgc_christmas.png; Footer keeps /SGC_christmas_footer.png)
+══════════════════════════════════════════════════════════════ */
+
+.christmas-page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #031c18;
+  background-image: url('/bg_sgc.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.christmas-page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 70% 85% at 50% 50%,
+    rgba(3, 24, 20, 0.54) 0%,
+    rgba(3, 24, 20, 0.25) 70%,
+    rgba(3, 24, 20, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Global page wrappers become transparent so /bg_sgc.png blends through ── */
+body.christmas-global-bg {
+  background-color: #031c18 !important;
+}
+
+/* Homepage (non-hero sections) */
+body.christmas-global-bg .main-page {
+  background: transparent !important;
+}
+
+/* Speakers page */
+body.christmas-global-bg .global-sp-page {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body.christmas-global-bg .global-sp-card {
+  background: rgba(3, 26, 22, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+/* Contact page */
+body.christmas-global-bg .cp {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body.christmas-global-bg .cp-header {
+  background: transparent !important;
+  padding-top: 112px;
+}
+
+body.christmas-global-bg .cp-main {
+  background: transparent !important;
+}
+
+body.christmas-global-bg .cp-card {
+  background: rgba(3, 26, 22, 0.66) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* About page (includes Gallery section) */
+body.christmas-global-bg .about-page {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body.christmas-global-bg .about-page .about-sec {
+  background: transparent !important;
+}
+
+body.christmas-global-bg .about-page > section:first-of-type > div:first-child {
+  opacity: 0.22;
+}
+
+body.christmas-global-bg .about-page .rcard,
+body.christmas-global-bg .about-page .hlcard {
+  background: rgba(3, 26, 22, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Register pages */
+body.christmas-global-bg .rh-hero,
+body.christmas-global-bg .rh-section {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* Footer stays opaque above the fixed background */
+body.christmas-global-bg .footer {
+  position: relative;
+  z-index: 10;
+}

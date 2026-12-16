@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import logo from "../Navbar/SGCLogo.png";
 import { footerThemes } from "./footertheme";
 
+// Set to false after Christmas to restore the standard footer background
+const USE_CHRISTMAS_FOOTER = true;
+
 const FOOTER_STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 :root{--eout:cubic-bezier(.16,1,.3,1)}
@@ -10,6 +13,10 @@ const FOOTER_STYLES = `
 .footer-wave{display:block;line-height:0;overflow:hidden;background:transparent}
 .footer-wave svg{display:block;width:100%;height:48px}
 .footer-body{background:var(--ink);position:relative;overflow:hidden}
+.footer-body--christmas{background-color:#03152e;background-image:url('/SGC_christmas_footer.png');background-size:cover;background-position:center center;background-repeat:no-repeat}
+.footer-body--christmas::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 72% 58% at 50% 48%,rgba(3,18,40,.52) 0%,rgba(3,18,40,.14) 75%,rgba(3,18,40,.04) 100%)}
+.footer-body--christmas .footer-body-inner{position:relative;z-index:1;padding:76px 40px 84px}
+.footer-body--christmas .footer-body-rule{position:relative;z-index:1}
 .footer-body-texture{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
 .footer-body-inner{max-width:1200px;margin:0 auto;padding:40px 40px 36px;display:flex;gap:0;flex-wrap:wrap;opacity:0;transform:translateY(32px);transition:opacity .8s var(--eout),transform .8s var(--eout)}
 .footer-body-inner.body--on{opacity:1;transform:translateY(0)}
@@ -89,7 +96,7 @@ const FOOTER_STYLES = `
 .footer-cc-icon svg{width:100%;height:100%}
 @media(max-width:1024px){.footer-body-inner{padding:36px 28px 32px}.footer-brand{flex:0 0 300px;padding-right:24px}.footer-vdivider{margin:0 24px}}
 @media(max-width:860px){.footer-vdivider{display:none}.footer-brand{flex:0 0 100%;padding-right:0;padding-bottom:24px;border-bottom:1px solid var(--border)}.footer-address-grid{grid-template-columns:1fr 1fr}.footer-nav-cols{padding-top:24px}}
-@media(max-width:600px){.footer-body-inner{padding:28px 20px 24px}.footer-address-grid{grid-template-columns:1fr}.footer-nav-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.footer-col--cta{grid-column:1/-1}.footer-bottom-inner{padding:12px 20px;flex-direction:column;align-items:flex-start;gap:14px}.footer-copy{justify-content:flex-start}.footer-bottom-logo{display:none}}
+@media(max-width:600px){.footer-body-inner{padding:28px 20px 24px}.footer-body--christmas .footer-body-inner{padding:64px 20px 72px}.footer-address-grid{grid-template-columns:1fr}.footer-nav-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.footer-col--cta{grid-column:1/-1}.footer-bottom-inner{padding:12px 20px;flex-direction:column;align-items:flex-start;gap:14px}.footer-copy{justify-content:flex-start}.footer-bottom-logo{display:none}}
 `;
 
 const SOCIAL_LINKS = [
@@ -167,8 +174,9 @@ export default function Footer({ theme = "default" }) {
   const cssVars = {
     "--teal": t.teal, "--teal-dk": t.tealDark, "--gold": t.gold,
     "--ink": t.ink, "--ink-deep": t.inkDeep,
-    "--white": "#ffffff", "--muted": "rgba(255,255,255,0.45)",
-    "--border": "rgba(255,255,255,0.07)", "--eout": "cubic-bezier(.16,1,.3,1)",
+    "--white": "#ffffff",
+    "--muted": USE_CHRISTMAS_FOOTER ? "rgba(255,255,255,0.72)" : "rgba(255,255,255,0.45)",
+    "--border": "rgba(255,255,255,0.12)", "--eout": "cubic-bezier(.16,1,.3,1)",
   };
 
   const [bodyRef, bodyVisible] = useInView(0.08);
@@ -176,24 +184,29 @@ export default function Footer({ theme = "default" }) {
 
   useEffect(() => {
     const id = "sgc-footer-styles";
-    if (document.getElementById(id)) return;
-    const tag = document.createElement("style");
-    tag.id = id; tag.textContent = FOOTER_STYLES;
-    document.head.appendChild(tag);
+    let tag = document.getElementById(id);
+    if (!tag) {
+      tag = document.createElement("style");
+      tag.id = id;
+      document.head.appendChild(tag);
+    }
+    tag.textContent = FOOTER_STYLES;
     return () => document.getElementById(id)?.remove();
   }, []);
 
   return (
     <footer className="footer" style={cssVars}>
 
-      <div className="footer-wave" style={{ background: "transparent" }}>
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,48 L0,24 Q180,0 360,20 Q540,40 720,20 Q900,0 1080,20 Q1260,40 1440,24 L1440,48 Z" style={{ fill: t.ink }} />
-        </svg>
-      </div>
+      {!USE_CHRISTMAS_FOOTER && (
+        <div className="footer-wave" style={{ background: "transparent" }}>
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,48 L0,24 Q180,0 360,20 Q540,40 720,20 Q900,0 1080,20 Q1260,40 1440,24 L1440,48 Z" style={{ fill: t.ink }} />
+          </svg>
+        </div>
+      )}
 
-      <div className="footer-body" ref={bodyRef}>
-        <div className="footer-body-texture" />
+      <div className={`footer-body ${USE_CHRISTMAS_FOOTER ? "footer-body--christmas" : ""}`} ref={bodyRef}>
+        {!USE_CHRISTMAS_FOOTER && <div className="footer-body-texture" />}
         <div className={`footer-body-inner ${bodyVisible ? "body--on" : ""}`}>
 
           <div className="footer-brand" style={{ "--fd": "0s" }}>

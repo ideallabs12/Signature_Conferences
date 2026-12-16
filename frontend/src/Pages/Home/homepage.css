@@ -248,6 +248,48 @@
   z-index: 10;
 }
 
+.main-regions {
+  position: relative;
+  z-index: 10;
+  background: transparent;
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+/* ── Static Christmas Hero Background ── */
+.hero-christmas-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: #031b0e;
+  background-image: url('/new_sgc_christmas.png');
+  background-size: cover;
+  background-position: 62% center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.hero-christmas-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 27, 14, 0.72) 0%, rgba(3, 27, 14, 0.32) 40%, rgba(3, 27, 14, 0.04) 70%, transparent 100%),
+    linear-gradient(to bottom, transparent 84%, #031c18 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hero-christmas-bg {
+    background-size: cover;
+    background-position: 72% center;
+  }
+
+  .hero-christmas-bg::after {
+    background:
+      linear-gradient(180deg, rgba(3, 27, 14, 0.7) 0%, rgba(3, 27, 14, 0.45) 55%, rgba(13, 23, 40, 0.92) 100%);
+  }
+}
+
 .hero-grid {
   position: absolute;
   top: 0;
@@ -296,11 +338,11 @@
 }
 
 .hero-tagline {
-  font: 700 0.85rem/1 'Roboto', sans-serif;
+  font: 700 0.82rem/1 'Roboto', sans-serif;
   letter-spacing: 4px;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.9rem;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -316,11 +358,11 @@
 }
 
 .hero-content-col h1 {
-  font: 900 clamp(3rem, 6vw, 5.5rem)/1.05 'Roboto', sans-serif;
+  font: 900 clamp(2.4rem, 4.4vw, 4.2rem)/1.06 'Roboto', sans-serif;
   color: var(--white);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   text-transform: none;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.2px;
 }
 
 .hero-content-col h1 span {
@@ -330,10 +372,10 @@
 }
 
 .hero-content-col p {
-  font: 300 clamp(1rem, 1.4vw, 1.15rem)/1.7 'Roboto', sans-serif;
-  color: rgba(255, 255, 255, 0.7);
-  max-width: 520px;
-  margin-bottom: 2.5rem;
+  font: 300 clamp(0.95rem, 1.3vw, 1.1rem)/1.6 'Roboto', sans-serif;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 500px;
+  margin-bottom: 1.6rem;
 }
 
 .hero-btns {
@@ -747,8 +789,10 @@
 }
 
 .main-fs-feat-card {
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid rgba(255, 255, 255, .07);
+  background: rgba(3, 26, 22, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .09);
   border-radius: 16px;
   padding: 1.8rem 1.6rem 1.6rem;
   display: flex;
@@ -759,8 +803,8 @@
 }
 
 .main-fs-feat-card:hover {
-  background: rgba(255, 255, 255, .07);
-  border-color: rgba(252, 163, 17, .22);
+  background: rgba(3, 32, 27, 0.72);
+  border-color: rgba(252, 163, 17, .28);
   transform: translateY(-4px);
 }
 
@@ -1991,7 +2035,7 @@
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-start;
   pointer-events: none;
   z-index: 2;
@@ -1999,9 +2043,9 @@
 
 .main-hero .hero-content-col {
   pointer-events: auto;
-  padding-bottom: 4rem;
-  padding-top: calc(var(--nav-h) + 4rem);
-  max-width: 780px;
+  padding-bottom: 2.5rem;
+  padding-top: calc(var(--nav-h) + 1.5rem);
+  max-width: 680px;
 }
 
 /* Mobile adjustments for HUD */
